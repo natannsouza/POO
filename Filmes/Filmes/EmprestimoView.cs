@@ -39,11 +39,26 @@ namespace Filmes
 
         public void MostrarDados(EmprestimoModel emprestimo)
         {
+            Console.SetCursorPosition(_colDados, _linDados + 1);
+            Console.Write(emprestimo.Numero);
             
+            Console.SetCursorPosition(_colDados, _linDados + 2);
+            Console.Write(emprestimo.Isbn);
+            
+            Console.SetCursorPosition(_colDados, _linDados + 3);
+            Console.Write(emprestimo.Matricula);
+
+            Console.SetCursorPosition(_colDados, _linDados + 4);
+            Console.Write(emprestimo.DataEmprestimo);
         }
 
-        public string Perguntar(string resposta)
+        public string Perguntar(string pergunta)
         {
+            string resposta  = "";
+            Console.SetCursorPosition(_colIni+1, _linIni -1);
+            Console.Write(pergunta);
+            resposta = Console.ReadLine();
+            
             return resposta;
         }
     }
