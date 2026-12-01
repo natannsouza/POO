@@ -13,8 +13,6 @@ namespace Filmes
         private string _isbn;
         private string _matricula;
         private DateTime _dataEmprestimo;
-        private DateTime _dataDevolucaoPrevista;
-        private DateTime _dataDevolucaoEfetiva;
         private string _situacao;
 
         //propriedades7
@@ -42,17 +40,6 @@ namespace Filmes
             set => _dataEmprestimo = value;
         }
 
-        public DateTime DataDevolucaoPrevista
-        {
-            get => _dataDevolucaoPrevista;
-            set => _dataDevolucaoPrevista = value;
-        }
-
-        public DateTime DataDevolucaoEfetiva
-        {
-            get => _dataDevolucaoEfetiva;
-            set => _dataDevolucaoPrevista = value;
-        }
 
         public string Situacao
         {
@@ -62,14 +49,13 @@ namespace Filmes
 
 
         //construtor
-        public EmprestimoModel(int numero, string isbn, string matricula, DateTime dataEmprestimo, DateTime dataDevolucaoPrevista, DateTime dataDevolucaoEfetiva, string situacao)
+        public EmprestimoModel(int numero, string isbn, string matricula, DateTime dataEmprestimo, string situacao)
         {
             Numero = numero;
             Isbn = isbn;
             Matricula = matricula;
             DataEmprestimo = dataEmprestimo;
-            DataDevolucaoPrevista = dataDevolucaoPrevista;
-            DataDevolucaoEfetiva = dataDevolucaoEfetiva;
+
             Situacao = situacao;
         }
 
@@ -82,8 +68,7 @@ namespace Filmes
             Matricula = "";
             //MinValue indica nao devolvido
             DataEmprestimo = DateTime.MinValue;
-            DataDevolucaoPrevista = DateTime.MinValue;
-            DataDevolucaoEfetiva = DateTime.MinValue;
+
             Situacao = "";
         }
     }
