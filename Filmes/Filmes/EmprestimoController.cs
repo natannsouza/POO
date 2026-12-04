@@ -36,6 +36,21 @@ public class EmprestimoController
         return encontrei;
     }
 
+    private bool ExisteEmprestimoAtivoDoLivro(string isbn)
+    {
+        bool existe = false;
+        for (int i = 0; i < _colecaoEmprestimos.Count; i++)
+        {
+            if (_colecaoEmprestimos[i].Isbn == isbn && _colecaoEmprestimos[i].Situacao == "A")
+            {
+                existe = true;
+                break;
+            }
+        }
+
+        return existe;
+    }
+
     public void ExecutarCRUD()
     {
         EmprestimoView view = new EmprestimoView();
@@ -64,6 +79,15 @@ public class EmprestimoController
                 else
                 {
                     view.MostrarTitulo(titulo);
+                    if (ExisteEmprestimoAtivoDoLivro(emprestimo.Isbn))
+                    {
+                        view.Perguntar("Livro já emprestado! cadastro cancelado");
+                    }
+                    else
+                    {
+                        view.EntrarDados("MATRICULA", emprestimo);
+                        nome = _clienteController.ConsultarNome(emprestimo.Matricula);
+                    }
                 }
             }
            
