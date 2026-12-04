@@ -6,6 +6,7 @@ namespace Filmes
         //atributos
         private int _colIni, _colFin, _linIni, _linFin, _colDados, _linDados;
         private List<string> _campos;
+        private Tela _tela;
 
         public EmprestimoView()
         {
@@ -34,7 +35,25 @@ namespace Filmes
 
         public EmprestimoModel EntrarDados(string qual, EmprestimoModel emprestimo)
         {
-            return emprestimo;
+            if (qual == "PK")
+            {
+                Console.SetCursorPosition(_colDados, _linDados);
+                emprestimo.Numero = Convert.ToInt32(Console.ReadLine());
+            }else if (qual == "ISBN")
+            {
+                Console.SetCursorPosition(_colDados, _linDados + 2);
+                emprestimo.Isbn = Console.ReadLine();
+            }else if (qual == "MATRICUlA")
+            {
+                Console.SetCursorPosition(_colDados, _linDados+3);
+                emprestimo.Matricula = Console.ReadLine();
+            }else if (qual == "DT")
+            {
+                emprestimo.DataEmprestimo = DateTime.Today;
+                emprestimo.Situacao = "A";
+
+                MostrarDatasESituacao(emprestimo);
+            }
         }
 
         public void MostrarDados(EmprestimoModel emprestimo)
@@ -50,8 +69,14 @@ namespace Filmes
 
             Console.SetCursorPosition(_colDados, _linDados + 4);
             Console.Write(emprestimo.DataEmprestimo);
+            
+            MostrarDatasESituacao(emprestimo);
         }
 
+        private void MostrarDatasESituacao(EmprestimoModel emprestimo)
+        {
+            
+        }
         public string Perguntar(string pergunta)
         {
             string resposta  = "";
