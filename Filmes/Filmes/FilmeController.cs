@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Filmes
 {
-    internal class FilmeController
+    public class FilmeController
     {
         private List<FilmeModel> _colecaoFilmes;
         private FilmeView _filmeView;

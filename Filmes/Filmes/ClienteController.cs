@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Filmes
 {
-    internal class ClienteController
+    public class ClienteController
     {
         //atributos
         private List<ClienteModel>_colecaoCliente;
