@@ -23,17 +23,17 @@ public class EmprestimoController
 
     private bool Buscar(int numero)
     {
-        bool encontrei = false;
+        bool existe = false;
         for (int i = 0; i < _colecaoEmprestimos.Count; i++)
         {
             if (_colecaoEmprestimos[i].Numero == numero)
             {
                 _posicao = i;
-                encontrei = true;
+                existe = true;
                 break;
             }
         }
-        return encontrei;
+        return existe;
     }
 
     private bool ExisteEmprestimoAtivoDoLivro(string isbn)
@@ -87,10 +87,52 @@ public class EmprestimoController
                     {
                         view.EntrarDados("MATRICULA", emprestimo);
                         nome = _clienteController.ConsultarNome(emprestimo.Matricula);
+
+                        if (nome == null)
+                        {
+                            view.Perguntar("Matricula nao encontrada");
+                        }
+                        else
+                        {
+                            view.MostrarNome(nome);
+                            view.EntrarDados("DT", emprestimo);
+
+                            resp = view.Perguntar("Confirma?");
+
+
+                            if (resp.ToLower() == "s")
+                            {
+                                _colecaoEmprestimos.Add(emprestimo);
+                            }
+                        }
                     }
                 }
             }
-           
+        }
+        else
+        {
+            titulo = _filmeController.ConsultarTitulo(_colecaoEmprestimos[_posicao].Isbn);
+            nome = _clienteController.ConsultarNome(_colecaoEmprestimos[_posicao].Matricula);
+
+            view.MostrarDados(_colecaoEmprestimos[_posicao], titulo, nome);
+
+            if (_colecaoEmprestimos[_posicao].Situacao == "A")
+            {
+                resp = view.Perguntar("Deseja cadastrar?");
+
+                if (resp.ToLower() == "s")
+                {
+                    _colecaoEmprestimos[_posicao].Situacao = "E";
+
+                    view.MostrarDados(_colecaoEmprestimos[_posicao], titulo, nome);
+
+                    view.Perguntar("Devolucao registrada");
+                }
+            }
+            else
+            {
+                view.Perguntar("Emprestimo encerrado!");
+            }
         }
     }
 }

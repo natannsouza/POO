@@ -40,6 +40,18 @@ namespace Filmes
             return encontrei;
         }
 
+        public string ConsultarNome(string matricula)
+        {
+            string nome = null;
+
+            if (BuscarCodigo(matricula))
+            {
+                nome = _colecaoCliente[_posicao].Nome;
+            }
+
+            return nome;
+        }
+
         public void ExecutarCRUD()
         {
             ClienteView view = new ClienteView();
