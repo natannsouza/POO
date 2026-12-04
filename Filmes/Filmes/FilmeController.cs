@@ -37,6 +37,19 @@ namespace Filmes
             }
             return encontrei;
         }
+        public string ConsultarTitulo(string isbn)
+        {
+            string titulo = null;
+
+            if (this.BuscarCodigo(isbn))
+            {
+                titulo = this._colecaoFilmes[this._posicao].Titulo;
+            }
+
+            return titulo;
+        }
+
+        
         public void ExecutarCRUD()
         {
             FilmeView view = new FilmeView();

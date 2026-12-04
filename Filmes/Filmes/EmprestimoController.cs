@@ -33,7 +33,40 @@ public class EmprestimoController
                 break;
             }
         }
-
         return encontrei;
+    }
+
+    public void ExecutarCRUD()
+    {
+        EmprestimoView view = new EmprestimoView();
+        EmprestimoModel emprestimo = new EmprestimoModel();
+        string resp;
+        string titulo, nome;
+        view.MostrarFormulario();
+
+
+        view.EntrarDados("PK", emprestimo);
+
+
+        bool achei = Buscar(emprestimo.Numero);
+
+        if (!achei)
+        {
+            resp = view.Perguntar("Numeor nao encontrado, deseja cadastrar? S/N");
+            if (resp.ToLower() == "s")
+            {
+                view.EntrarDados("ISBN", emprestimo);
+                titulo = _filmeController.ConsultarTitulo(emprestimo.Isbn);
+                if (titulo == null)
+                {
+                    view.Perguntar("ISBN nao encontrado");
+                }
+                else
+                {
+                    view.MostrarTitulo(titulo);
+                }
+            }
+           
+        }
     }
 }
