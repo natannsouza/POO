@@ -122,7 +122,7 @@ namespace Filmes
             Console.SetCursorPosition(_colDados, _linDados + 5);
             Console.Write(emprestimo.DataEmprestimo.ToString("dd/MM/yyyy"));
 
-            if (emprestimo.Situacao == "A")
+            if (emprestimo.Situacao == "a")
             {
                 Console.Write("A - ativo");
             }
